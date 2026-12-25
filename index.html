@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un universo para Isa, Luna y Eithan</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Tienes un regalo de Navidad">
+<meta property="og:description" content="Ábrelo con volumen">
+<meta property="og:image" content="https://wilzon1390.github.io/regalo-navidad/portada.jpg">
+<meta property="og:type" content="website"><meta name="theme-color" content="#12071f">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#12071f;--ink:#fff6ea;--lila:#cda4ff;--oro:#ffd884;--rosa:#ff6fa8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+button{font:700 16px Nunito,system-ui,sans-serif;min-height:46px;padding:0 20px;border-radius:99px;border:1px solid #cda4ff88;background:#2a1247d9;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.gold{background:var(--oro);border-color:var(--oro);color:#35124f}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--oro);line-height:1.1;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;background:radial-gradient(circle at 50% 45%,#3a1766 0,#1d0b36 45%,#0d0518 100%)}
+#cover{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px;transition:opacity .8s}
+#cover.go{opacity:0;pointer-events:none}
+#cover h1{font-size:clamp(58px,17vw,104px);text-shadow:0 0 28px #ffb84d99}
+#cover p{margin:0 0 12px;font-size:19px;max-width:20em}
+#cover .gold{min-height:54px;padding:0 30px;font-size:18px;animation:late 2s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.05);box-shadow:0 0 34px #ffd88499}}
+</style>
+<canvas id="c" aria-label="Galaxia de Navidad con un árbol de luces y planetas que giran"></canvas>
+<audio id="au" src="cancion.mp3" preload="auto"></audio>
+<section id="cover">
+  <h1 class="script">Feliz Navidad</h1>
+  <p>Un universo y una canción para Isa, Luna y Eithan. Sube el volumen.</p>
+  <button class="gold" id="open">Abrir mi regalo</button>
+</section>
+
+<style>
+#top{position:fixed;top:0;left:0;right:0;padding:18px 74px 0;text-align:center;pointer-events:none}
+#cap{font-size:clamp(30px,8vw,46px);text-shadow:0 0 18px #000,0 0 26px #ffb84d88;transition:opacity .5s}
+#mus{position:fixed;top:14px;right:14px;width:48px;height:48px;padding:0;display:grid;place-items:center}
+#mus svg{width:22px}#mus[aria-pressed=false]{opacity:.5}
+#nav{position:fixed;left:0;right:0;bottom:18px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:0 12px}
+#pl{position:fixed;left:-999px}
+#lr{position:fixed;left:0;right:0;bottom:84px;margin:0 auto;padding:0 20px;max-width:640px;text-align:center;font-weight:700;font-size:clamp(20px,5.6vw,28px);line-height:1.3;pointer-events:none;text-shadow:0 0 10px #12071f,0 2px 6px #12071f}
+#lr span{color:#e3ccffa0;transition:color .15s,text-shadow .3s}#lr .y{color:#fff3d0;text-shadow:0 0 16px #ffb84d,0 2px 6px #12071f}
+#letter.ya{animation:late 1.2s ease-in-out infinite}
+</style>
+<div id="ui" hidden>
+  <div id="top"><p class="script" id="cap" aria-live="polite"></p></div>
+  <button id="mus" aria-pressed="true" aria-label="Música"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3v11.2A3.8 3.8 0 1 0 11 17.500V8h7V3z"/></svg></button>
+  <div id="pl"></div>
+  <p id="lr"></p>
+  <nav id="nav"><button id="heart">Corazón</button><button id="wish">Un deseo</button><button id="letter" class="gold">La carta</button></nav>
+</div>
+
+<style>
+dialog{border:0;padding:0;background:none;color:inherit;margin:auto;max-width:min(94vw,440px);max-height:92vh;overflow:visible}
+dialog::backdrop{background:#0b0316cc}
+dialog[open]{animation:in .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes in{from{transform:scale(.7) rotate(-6deg);opacity:0}}
+#foto{background:#fffaf2;color:#35124f;padding:14px 14px 20px;border-radius:6px;text-align:center;transform:rotate(-2deg);width:min(84vw,340px)}
+#foto .pic{aspect-ratio:1;border-radius:3px;overflow:hidden;display:grid;place-items:center}
+#foto .pic svg,#foto .pic img{width:100%;height:100%;object-fit:cover;display:block}
+#foto h2{color:#a3195b;font-size:42px;margin:10px 0 2px}#foto p{margin:0 6px 14px}
+#foto button{background:#35124f;color:#fff}
+.baila svg{animation:baila .5s ease-in-out infinite alternate}
+@keyframes baila{from{transform:scale(1.25) rotate(-7deg) translateY(3%)}to{transform:scale(1.25) rotate(7deg) translateY(-3%)}}
+.f{position:absolute;left:50%;top:40%;font-size:28px;pointer-events:none;animation:vuela 1.8s ease-out forwards}
+@keyframes vuela{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#carta>div{background:#2b1150;border:1px solid var(--oro);border-radius:10px;padding:26px 24px;max-height:92vh;overflow:auto;box-shadow:0 0 60px #cda4ff55}
+#carta h2{font-size:44px;margin-bottom:12px}#carta p{margin:0 0 13px}
+#carta .fin{font-size:46px;text-align:center;margin:18px 0 4px}#carta .firma{text-align:right;font-size:34px;margin-bottom:16px}
+#carta button{width:100%}
+</style>
+<dialog id="df"><div id="foto"><div class="pic" id="pic"></div><h2 class="script" id="ft"></h2><p id="fx"></p><button id="fc">Volver a la galaxia</button></div></dialog>
+<dialog id="carta"><div tabindex="0">
+  <h2 class="script">Isa, mi amor:</h2>
+  <p>Nos conocimos este año y ya no imagino mis días sin tu risa. Cada vez que hablamos estás cantando o riendo, y sin darte cuenta me alegras la vida.</p>
+  <p>Tú nunca pides nada. Eres feliz cuando tus hijos son felices, y por eso te admiro tanto. Así que esta vez el regalo es para ti.</p>
+  <p>Luna, princesa: que a tu castillo lila nunca le falten estrellas.</p>
+  <p>Eithan, campeón: que la vaca loca te haga reír toda la Navidad.</p>
+  <p>Ustedes tres son la familia más linda que me regaló la vida. Mi Navidad son ustedes.</p>
+  <p class="script fin">Los amo</p><p class="script firma">Wilzon</p>
+  <button class="gold" id="cc">Volver a la galaxia</button>
+</div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,PI=Math.PI,TAU=PI*2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const svg=(bg,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400"><rect width="100" height="100" fill="${bg}"/>${b}</svg>`;
+const HEART='M50 80C18 57 16 36 28 28c9-6 18-1 22 8 4-9 13-14 22-8 12 8 10 29-22 52z';
+
+/* Para usar fotos reales: poner foto:'data:image/jpeg;base64,...' o foto:'archivo.jpg' en cada planeta */
+const P=[
+ {n:'Isa',t:'Siempre cantando, siempre riendo. Eres mi alegría.',g:'♪',c:'#ff6fa8',s:svg('#a3195b','<circle cx="50" cy="50" r="38" fill="#c92f76"/><path d="M40 24v36a11 11 0 1 0 6 10V38l24-6v22a11 11 0 1 0 6 10V16z" fill="#ffe1a6"/>')},
+ {n:'Luna',t:'La princesa del castillo lila más bonito del universo.',g:'✦',c:'#cda4ff',s:svg('#6b3fb0','<circle cx="76" cy="22" r="10" fill="#ffe9b0"/><g fill="#e3ccff"><path d="M20 48h14v38H20zM66 48h14v38H66zM40 38h20v48H40z"/><path d="M32 60h36v26H32z"/></g><path d="M16 49l11-20 11 20zM62 49l11-20 11 20zM36 39l14-26 14 26z" fill="#a66bf0"/><path d="M43 86V74a7 7 0 0 1 14 0v12z" fill="#5a2c9e"/><path d="M50 13V5l9 3-9 3" fill="#ffd884" stroke="#ffd884"/><g fill="#5a2c9e"><circle cx="50" cy="51" r="4"/><circle cx="27" cy="59" r="3"/><circle cx="73" cy="59" r="3"/></g><path d="M0 86h100v14H0z" fill="#8f5fd6"/>')},
+ {n:'Eithan',t:'¡Muuu! La vaca loca vino a bailar contigo.',g:'★',c:'#7fe08f',s:svg('#2f9e5b','<path d="M0 82q50-14 100 0v18H0z" fill="#237a45"/><path d="M27 42q-15-6-19 5 6 11 20 6zM73 42q15-6 19 5-6 11-20 6z" fill="#f2b8a0"/><path d="M27 33q0-7 23-7t23 7l-4 42q-4 13-19 13T31 75z" fill="#fff"/><path d="M57 27q17 0 16 8l-2 21q-15 0-17-13z" fill="#3b2430"/><ellipse cx="50" cy="75" rx="21" ry="14" fill="#ffb3b8"/><circle cx="43" cy="73" r="2.600" fill="#a3485a"/><circle cx="57" cy="73" r="2.600" fill="#a3485a"/><path d="M42 80q8 6 16 0" stroke="#a3485a" stroke-width="2.500" fill="none"/><path d="M53 83h7v6q-3.500 4-7 0z" fill="#ff5a78"/><circle cx="40" cy="49" r="9" fill="#fff" stroke="#3b2430" stroke-width="2"/><circle cx="61" cy="48" r="7" fill="#fff"/><circle cx="43" cy="52" r="3.500" fill="#1c0f16"/><circle cx="59" cy="45" r="3" fill="#1c0f16"/><path d="M29 30Q42 2 74 14q-3 5 0 16z" fill="#e0293f"/><rect x="25" y="25" width="50" height="9" rx="4.500" fill="#fff"/><circle cx="76" cy="15" r="6" fill="#fff"/>')},
+ {n:'Nosotros',t:'Cuatro corazones en la misma galaxia.',g:'♥',c:'#ff8f8f',s:svg('#3d1470',[[25,25,.5,'#ff6fa8'],[75,25,.5,'#cda4ff'],[25,73,.5,'#7fe08f'],[75,73,.5,'#ffd884']].map(a=>`<path d="${HEART}" fill="${a[3]}" transform="translate(${a[0]-25} ${a[1]-27}) scale(${a[2]})"/>`).join('')+'<path d="M36 25h28M36 73h28M25 38v20M75 38v20" stroke="#fff6ea" stroke-width="2" stroke-dasharray="2 4"/>')},
+ {n:'2026',t:'El año en que las estrellas nos juntaron.',g:'✦',c:'#ffd884',s:svg('#1c3b7a','<path d="M50 14l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#ffd884"/><path d="M50 14l11 24 26 3-37 18z" fill="#ffeab8"/>')},
+ {n:'Para ti',t:'Tú nunca pides nada. Por eso te regalo un universo.',g:'♥',c:'#ffb35c',s:svg('#8c1f3f','<rect x="20" y="46" width="60" height="38" fill="#cda4ff"/><rect x="15" y="34" width="70" height="15" rx="2" fill="#e3ccff"/><path d="M44 34h12v50H44z" fill="#ffd884"/><path d="M50 34Q22 32 27 19q9-9 23 15 14-24 23-15 5 13-23 15z" fill="none" stroke="#ffd884" stroke-width="6"/>')}
+];
+P.forEach((p,i)=>{p.a=i/P.length*TAU;p.r=i%2?2.05:1.62;p.im=new Image;p.im.src=p.foto||'data:image/svg+xml,'+encodeURIComponent(p.s);
+ const b=document.createElement('button');b.textContent='Abrir '+p.n;b.onclick=()=>abrir(p);$('pl').append(b)});
+
+/* ---------- lienzo ---------- */
+const cv=$('c'),x=cv.getContext('2d');let W=1,H=1,S=1;
+const size=()=>{const d=Math.min(devicePixelRatio||1,1.75);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);S=Math.min(W/4.3,H/5.6)};
+addEventListener('resize',size);size();
+const spr={};const glow=c=>spr[c]||(spr[c]=(()=>{const k=document.createElement('canvas');k.width=k.height=32;const g=k.getContext('2d'),q=g.createRadialGradient(16,16,0,16,16,16);q.addColorStop(0,'#fff');q.addColorStop(.18,c);q.addColorStop(.5,c+'44');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,32,32);return k})());
+const pick=a=>a[R()*a.length|0];
+const stars=Array.from({length:170},()=>[R(),R(),R()*1.5+.4,R()*TAU]);
+const TH=2.5,tree=[];
+for(let i=0;i<1500;i++){
+ let h,r,a,c,s=.05;
+ if(i<330){const u=i/330;h=u*TH;a=u*TAU*5.5;r=(1-u)*.98+.03;c='#ffe2a0';s=.075}
+ else{h=TH*(1-Math.sqrt(R()));const u=h/TH;r=((1-u)*.9)*(.75+.25*((1-(u*6)%1)))*Math.sqrt(.35+.65*R());a=R()*TAU;c=pick(['#3fce73','#2fae5c','#74e89a','#3fce73']);if(i%17==0){c=pick(['#ff6fa8','#cda4ff','#ffd884']);s=.13}}
+ const t=R()*TAU,q=Math.pow(R(),.33),z=(R()-.5)*.75*(1-q*.55);
+ tree.push({x:Math.cos(a)*r,y:h,z:Math.sin(a)*r,c,s,X:16*Math.sin(t)**3*.078*q,Y:1.55+(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*.078*q,Z:z,C:pick(['#ff4f93','#ff6fa8','#ff8fc0','#ff4f93','#cda4ff']),d:R()*.45})}
+const disk=Array.from({length:1300},()=>{const r=1.1+Math.pow(R(),.8)*2.7,arm=(R()*3|0)/3*TAU;return{r,a:arm+r*1.15+(R()-.5)*1.15,y:(R()-.5)*.1,c:pick(['#cda4ff','#fff1d6','#fff1d6','#ffb3d2','#a9b8ff']),s:R()*1.500+.7}});
+
+let yaw=0,vy=.0022,pitch=.34,state='cover',t0=0,m=0,mt=0,dim=1,dimT=1,show=0,wr=null,trail=[],meteors=[];
+const D=7;
+const pj=(X,Y,Z)=>{const c=Math.cos(yaw),s=Math.sin(yaw),a=X*c+Z*s,b=-X*s+Z*c,cp=Math.cos(pitch),sp=Math.sin(pitch);const yy=Y-1.05,z=b*cp-yy*sp,k=S*D/(D+z);return[W/2+a*k,H*.5-(yy*cp+b*sp)*k,k,z]};
+const dot=(c,X,Y,r)=>x.drawImage(glow(c),X-r,Y-r,r*2,r*2);
+const planet=p=>{const q=p.q,r=Math.max(21,q[2]*.25);p.R=r;x.globalAlpha=dim*show;x.save();x.shadowColor=p.c;x.shadowBlur=18;x.fillStyle=p.c;x.beginPath();x.arc(q[0],q[1],r+3,0,TAU);x.fill();x.shadowBlur=0;x.beginPath();x.arc(q[0],q[1],r,0,TAU);x.clip();
+ if(p.im.complete&&p.im.naturalWidth){const w=p.im.naturalWidth,h=p.im.naturalHeight,u=Math.min(w,h);x.drawImage(p.im,(w-u)/2,(h-u)/2,u,u,q[0]-r,q[1]-r,r*2,r*2)}x.restore();
+ if(q[3]<.2){x.font='700 14px Nunito,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#12071f';x.strokeText(p.n,q[0],q[1]+r+19);x.fillStyle='#fff6ea';x.fillText(p.n,q[0],q[1]+r+19)}};
+let last=0;
+const draw=now=>{requestAnimationFrame(draw);const dt=Math.min(50,now-last)/16.7;last=now;const T=now/1000;
+ x.clearRect(0,0,W,H);x.globalCompositeOperation='source-over';
+ for(const s of stars){x.globalAlpha=(calm?.6:.45+.4*Math.sin(T*1.3+s[3]));x.fillStyle='#fff';x.fillRect(s[0]*W,s[1]*H,s[2],s[2])}
+ if(state=='cover'){x.lineWidth=1;const M=Math.max(W,H);for(let i=0;i<5;i++){const r=M*(.16+i*.1);x.globalAlpha=.3-i*.04;x.strokeStyle='#cda4ff';x.beginPath();x.arc(W/2,H/2,r,0,TAU);x.stroke();const a=(calm?0:T)*(.32-i*.04)*(i%2?-1:1)+i*2;x.globalAlpha=1;dot(P[i].c,W/2+Math.cos(a)*r,H/2+Math.sin(a)*r,15)}return}
+ const e=(now-t0)/1000;
+ if(!calm&&e<2.3){x.globalCompositeOperation='lighter';x.lineWidth=1.800;const v=Math.sin(Math.min(1,e/2.3)*PI);for(let i=0;i<190;i++){const a=i*2.399,b=((i*.6180+e*(.5+i%5*.12))%1),r=b*b*Math.hypot(W,H)*.6+8,l=r*(.1+v*.4);x.globalAlpha=v*b;x.strokeStyle=P[i%6].c;x.beginPath();x.moveTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r);x.lineTo(W/2+Math.cos(a)*(r+l),H/2+Math.sin(a)*(r+l));x.stroke()}}
+ const K=show2(),B=K.b;
+ show=calm?1:Math.max(0,Math.min(1,(e-1.5)/1.4));if(!show)return;
+ if(!drag){yaw+=(calm?0:vy)*dt;vy+=(.0022-vy)*.03*dt}
+ const dm=K.q?.3:K.e?.32:1;dim+=(Math.min(dimT,dm)-dim)*.08*dt;m+=Math.sign(mt-m)*Math.min(Math.abs(mt-m),.013*dt);if(calm)m=mt;
+ x.globalCompositeOperation='lighter';
+ for(const d of disk){const a=d.a+(calm?0:T*.12/d.r),q=pj(Math.cos(a)*d.r,d.y,Math.sin(a)*d.r);x.globalAlpha=dim*show*.75;x.fillStyle=d.c;const z=d.s*q[2]/S;x.fillRect(q[0],q[1],z,z)}
+ x.globalCompositeOperation='source-over';
+ for(const p of P){const a=p.a+(calm?0:T*.05);p.q=pj(Math.cos(a)*p.r,.12,Math.sin(a)*p.r)}
+ const o=[...P].sort((a,b)=>b.q[3]-a.q[3]);for(const p of o)if(p.q[3]>=.35)planet(p);
+ x.globalCompositeOperation='lighter';
+ const pulse=calm?1:K.d?1+.09*B*m:1+.045*Math.sin(T*4)*m;const mece=K.d*(1-m)*K.s*.16,G=1+.5*B;const hy=yaw-(calm?0:Math.sin(T*.7)*.45),hc=Math.cos(hy),hs=Math.sin(hy);let i=0;
+ for(const p of tree){const PX=p.X*hc-p.Z*hs,PZ=p.X*hs+p.Z*hc;let u=Math.max(0,Math.min(1,(m*1.45-p.d)));u=u*u*(3-2*u);const w=Math.sin(u*PI),A=w*2.2,sx=(p.x+(PX*pulse-p.x)*u)*(1+w*.9),sz=(p.z+(PZ*pulse-p.z)*u)*(1+w*.9),ca=Math.cos(A),sa=Math.sin(A);const by=p.y+(p.Y-p.y)*u,q=pj(sx*ca-sz*sa,by,sx*sa+sz*ca);q[0]+=mece*by*by*.38*q[2];x.globalAlpha=dim*show*(calm?.55:.42+.26*Math.sin(T*3+i++*1.7));dot(u>.5?p.C:p.c,q[0],q[1],p.s*q[2]*G*(u>.5?.9:1))}
+ if(m<.6){const q=pj(0,TH+.12,0),r=q[2]*.2*(1+.25*B);q[0]+=mece*TH*TH*.38*q[2];x.globalAlpha=dim*show*(1-m/.6);dot('#ffd884',q[0],q[1],r*3.2);x.globalCompositeOperation='source-over';x.fillStyle='#ffe39a';x.beginPath();for(let j=0;j<10;j++){const a=-PI/2+j*PI/5,z=j%2?r*.42:r;x.lineTo(q[0]+Math.cos(a)*z,q[1]+Math.sin(a)*z)}x.fill()}
+ x.globalCompositeOperation='source-over';for(const p of o)if(p.q[3]<.35)planet(p);
+ x.globalCompositeOperation='lighter';
+ if(!calm&&R()<.004)meteors.push({x:R()*W,y:R()*H*.3,l:1});
+ meteors=meteors.filter(s=>s.l>0);for(const s of meteors){s.x+=7*dt;s.y+=3.2*dt;s.l-=.02*dt;x.globalAlpha=Math.max(0,s.l);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-60,s.y-27);x.stroke()}
+ solo(K,dt);
+ if(K.e)pinta(K.e[2],K.e[3],(K.t-K.e[0])/(K.e[1]-K.e[0]),dt);
+ for(const p of chispas){p.x+=p.a*dt;p.y+=p.b*dt;p.b+=.06*dt;p.l-=.014*dt;x.globalAlpha=Math.max(0,p.l);if(p.g){x.globalCompositeOperation='source-over';x.fillStyle=p.c;x.font='700 26px Nunito,sans-serif';x.textAlign='center';x.fillText(p.g,p.x,p.y)}else{x.globalCompositeOperation='lighter';dot(p.c,p.x,p.y,7)}}chispas=chispas.filter(p=>p.l>0);
+ if(wr)escribe(now,dt);
+};
+
+/* ---------- la estrella escribe los nombres ---------- */
+const NAMES=[['Isa','#ff6fa8'],['Luna','#b784ff'],['Eithan','#5fe08a'],['Los amo','#ffb84d']];
+const escribe=(now,dt)=>{const e=(now-wr.t)/1000,L=2.7,i=Math.floor(e/L);if(i>=NAMES.length){wr=null;trail=[];dimT=1;$('nav').hidden=$('lr').hidden=false;cap('Feliz Navidad, mi amor');return}pinta(...NAMES[i],(e%L)/L,dt)};
+const pinta=(s,c,k,dt)=>{let fs=Math.min(W*.27,150);const pr=calm?1:Math.min(1,k/.45),fade=k>.85?(1-k)/.15:1,F=z=>`${z}px "Great Vibes",cursive`;
+ x.save();x.globalCompositeOperation='source-over';x.font=F(fs);x.textAlign='left';x.textBaseline='middle';let w=x.measureText(s).width;if(w>W*.84){fs*=W*.84/w;x.font=F(fs);w=x.measureText(s).width}const l=(W-w)/2,Y=H*.43,hx=l-20+(w+40)*pr;
+ x.globalAlpha=Math.max(0,fade);x.save();x.beginPath();x.rect(0,Y-fs,hx,fs*2);x.clip();x.shadowColor=c;x.shadowBlur=30;x.fillStyle='#ffe9b8';x.fillText(s,l,Y);x.fillText(s,l,Y);x.restore();
+ x.globalCompositeOperation='lighter';if(pr<1){const hy=Y+Math.sin(pr*PI*5)*fs*.24;dot('#ffd884',hx,hy,34);for(let j=0;j<4;j++)trail.push({x:hx,y:hy,a:(R()-.7)*2.5,b:(R()-.3)*2,l:1})}
+ trail=trail.filter(p=>p.l>0);for(const p of trail){p.x+=p.a*dt;p.y+=p.b*dt;p.l-=.022*dt;x.globalAlpha=Math.max(0,p.l);dot('#ffd884',p.x,p.y,6)}x.restore()};
+/* el planeta nombrado crece y baila en el centro */
+const solo=(K,dt)=>{if(K.q)spP=P[K.q[2]];sp+=((K.q?1:0)-sp)*.13*dt;if(sp<.02)return;const p=spP,r=Math.min(W*.3,H*.17,150)*sp*(1+.07*K.b),X=W/2+K.s*W*.03,Y=H*.42-Math.abs(K.s)*H*.025;
+ x.save();x.globalCompositeOperation='source-over';x.globalAlpha=Math.min(1,sp*1.3)*show;x.translate(X,Y);x.rotate(K.s*.16);x.shadowColor=p.c;x.shadowBlur=40;x.fillStyle=p.c;x.beginPath();x.arc(0,0,r+6,0,TAU);x.fill();x.shadowBlur=0;x.beginPath();x.arc(0,0,r,0,TAU);x.clip();
+ if(p.im.complete&&p.im.naturalWidth){const w=p.im.naturalWidth,h=p.im.naturalHeight,u=Math.min(w,h);x.drawImage(p.im,(w-u)/2,(h-u)/2,u,u,-r,-r,r*2,r*2)}x.restore();
+ x.save();x.globalCompositeOperation='source-over';x.globalAlpha=sp*show;x.font=`${Math.min(W*.15,76)}px "Great Vibes",cursive`;x.textAlign='center';x.fillStyle='#ffe9b8';x.shadowColor=p.c;x.shadowBlur=20;x.fillText(p.n,W/2,H*.42+Math.min(W*.3,H*.17,150)+Math.min(W*.15,76)*1.05);x.restore()};
+
+/* ---------- la canción dirige la galaxia ---------- */
+const au=$('au');let on=true,ac,out;
+/* letra: [línea, segundo en que empieza cada palabra] */
+const LETRA=[["Este año la vida me quiso sorprender,", [11.7, 12.6, 13.3, 13.3, 13.5, 13.8, 14.0]],
+["me trajo una risa que no supe entender.", [15.9, 17.2, 17.6, 18.0, 18.5, 18.7, 18.8, 19.3]],
+["Isa cantando al otro lado de la voz,", [20.6, 22.0, 22.7, 23.0, 23.3, 23.6, 23.9, 24.1]],
+["y desde ese día ya no canto yo, cantamos dos.", [24.9, 25.6, 25.9, 26.4, 26.9, 27.1, 27.2, 27.7, 27.9, 28.9]],
+["Nunca pide nada, nunca dice \"para mí\",", [31.1, 31.9, 32.3, 33.3, 33.6, 34.2, 34.7]],
+["si sus hijos ríen, ella ya es feliz.", [35.2, 36.4, 36.8, 37.1, 38.1, 38.6, 38.9, 39.4]],
+["Por eso esta noche yo le quiero regalar", [40.6, 41.3, 41.7, 42.0, 42.9, 43.1, 43.3, 43.8]],
+["todo lo que calla, hecho canción de Navidad.", [44.8, 46.1, 46.6, 47.0, 47.4, 47.8, 48.3, 48.8]],
+["Baila, Isa, baila, que llegó la Navidad,", [49.7, 51.4, 51.8, 52.4, 52.6, 53.2, 53.6]],
+["canta, que tu canto es mi felicidad.", [54.5, 55.9, 56.2, 56.4, 56.9, 57.2, 57.4]],
+["Con Luna y con Eithan, qué más puedo pedir,", [59.1, 59.5, 59.8, 59.9, 60.4, 60.9, 61.3, 61.6, 62.1]],
+["la familia más linda me enseñó a sonreír.", [62.9, 63.6, 64.4, 64.9, 65.5, 66.0, 66.6, 66.8]],
+["No busco regalos debajo del árbol, no,", [67.8, 68.5, 69.3, 70.2, 70.7, 71.0, 71.0]],
+["mi Navidad son ustedes, mis tres amores son.", [72.5, 73.1, 73.8, 74.1, 75.4, 75.7, 75.9, 76.7]],
+["Luna es princesa de un castillo color lila,", [79.2, 79.5, 79.9, 80.3, 80.4, 80.5, 80.8, 81.1]],
+["con una corona de estrellitas que brilla.", [81.6, 81.9, 82.2, 82.5, 82.8, 83.3, 83.5]],
+["Y Eithan se ríe, ya no puede parar,", [84.0, 84.3, 84.5, 84.7, 85.1, 85.2, 85.3, 85.6]],
+["¡que la vaca loca vino a celebrar!", [86.1, 86.7, 86.8, 87.1, 87.3, 87.7, 87.9]],
+["¡Muu, muu! La vaca loca se puso a bailar,", [88.8, 89.3, 89.8, 89.8, 90.1, 90.4, 90.6, 90.8, 91.0]],
+["¡muu, muu! con gorrito de Navidad.", [91.3, 91.7, 92.0, 92.2, 92.8, 93.1]],
+["Luna da una vuelta con vestido lila,", [93.7, 94.0, 94.2, 94.3, 94.8, 95.1, 95.5]],
+["Eithan salta y salta, y mamá se maravilla.", [96.1, 96.4, 96.7, 96.8, 97.0, 97.2, 97.5, 97.7]],
+["Baila, Isa, baila, que llegó la Navidad,", [100.6, 101.6, 102.1, 102.7, 102.9, 103.4, 103.9]],
+["canta, que tu canto es mi felicidad.", [105.5, 106.2, 106.5, 106.8, 107.2, 107.5, 107.7]],
+["Con Luna y con Eithan, qué más puedo pedir,", [109.6, 109.9, 110.1, 110.3, 110.6, 111.5, 111.6, 111.9, 112.5]],
+["la familia más linda me enseñó a sonreír.", [113.8, 114.0, 114.8, 115.3, 116.3, 116.4, 116.9, 117.1]],
+["No busco regalos debajo del árbol, no,", [118.1, 118.8, 119.7, 120.6, 121.1, 121.4, 122.1]],
+["mi Navidad son ustedes, mis tres amores son.", [122.7, 123.4, 123.9, 124.5, 125.6, 126.0, 126.3, 127.1]],
+["Isa, mi alegría, te lo canto otra vez:", [129.4, 130.4, 130.7, 131.4, 131.9, 132.1, 133.0, 133.3]],
+["los amo a los tres, los amo a los tres.", [134.1, 134.7, 135.4, 135.8, 136.0, 136.8, 137.3, 138.1, 138.3, 138.7]],
+["Feliz Navidad, Luna. Feliz Navidad, Eithan.", [140.4, 141.0, 142.1, 142.7, 143.3, 143.3]],
+["Feliz Navidad, Isa... mi amor.", [144.2, 145.8, 147.0, 148.1, 148.5]]];
+const FIN=LETRA.map((l,i)=>Math.min(l[1][l[1].length-1]+2.2,LETRA[i+1]?LETRA[i+1][1][0]-.05:150));
+/* quién sale al centro: [desde, hasta, planeta] */
+const SOLO=[[20.5,29.8,0],[31,40.2,5],[59.2,60.2,1],[60.2,62.6,2],[79.1,84,1],[84,93.6,2],[93.7,96,1],[96,99.4,2],[109.6,110.4,1],[110.4,113.4,2]];
+const CORO=[[49.6,78.4],[100.5,128.4],[129.3,153]];
+/* nombres que escribe la estrella: [desde, hasta, texto, color] */
+const ESCRITO=[[50.9,54.3,'Isa','#ff6fa8'],[101.2,105.2,'Isa','#ff6fa8'],[129.8,133.9,'Isa','#ff6fa8'],[134.1,140,'Los amo','#ffb84d'],[140.9,143.1,'Luna','#b784ff'],[143.4,145.9,'Eithan','#5fe08a'],[146.6,151,'Isa, mi amor','#ff6fa8']];
+const BEAT=.60365,en=(a,t)=>a.find(z=>t>=z[0]&&t<z[1]);
+let lin=-1,coro=null,bt=-1,sp=0,spP=P[0],chispas=[],finOk=false;
+const estalla=(X,Y,n,cs,g)=>{if(calm)return;for(let i=0;i<n;i++){const a=R()*TAU,v=1+R()*4.2;chispas.push({x:X,y:Y,a:Math.cos(a)*v,b:Math.sin(a)*v-1,l:1,c:pick(cs),g})}};
+const letra=t=>{let i=LETRA.findIndex((l,j)=>t>=l[1][0]-.25&&t<FIN[j]);if(i!=lin){lin=i;$('lr').innerHTML=i<0?'':LETRA[i][0].split(' ').map(w=>`<span>${w}</span>`).join(' ')}if(i>=0)[...$('lr').children].forEach((e,j)=>e.classList.toggle('y',t>=LETRA[i][1][j]-.05))};
+const corazon=v=>{mt=v;$('heart').textContent=v?'Árbol':'Corazón'};
+/* devuelve lo que toca en este instante */
+const show2=()=>{if(au.paused&&!au.currentTime)return{b:0,s:0,d:0};const t=au.currentTime,ph=(t-.209)/BEAT,n=Math.floor(ph),play=!au.paused&&!calm,c=en(CORO,t);
+ letra(t);if(c!=coro){coro=c;corazon(c?1:0);if(c)cap('Mi Navidad son ustedes')}
+ if(n!=bt){bt=n;if(play&&!wr&&!document.querySelector('dialog[open]')){if(c&&n%4==0)estalla(W*(.15+R()*.7),H*(.18+R()*.22),46,['#ffd884','#ff6fa8','#cda4ff','#7fe08f'],'');const q=en(SOLO,t);if(q&&n%2==0){const p=P[q[2]];estalla(W/2,H*.42,14,[p.c,'#fff1d6'],p.g)}}}
+ if(t>150.5&&!finOk){finOk=true;$('letter').classList.add('ya');cap('Hay una carta para ti')}
+ return{b:play?Math.exp(-(ph-n)*4.5):0,s:play?Math.sin(ph*PI):0,d:play?1:0,q:wr?null:en(SOLO,t),e:wr?null:en(ESCRITO,t),t}};
+const musica=()=>{au.play().catch(()=>{on=false;$('mus').setAttribute('aria-pressed',false);cap('Toca la nota para escuchar la canción')})};
+const muu=()=>{if(!on)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext);out=ac.destination;ac.resume().catch(()=>{})}catch(_){return}const t=ac.currentTime,o=ac.createOscillator(),f=ac.createBiquadFilter(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(125,t);o.frequency.linearRampToValueAtTime(175,t+.3);o.frequency.linearRampToValueAtTime(110,t+1.3);f.type='lowpass';f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(800,t+.5);f.frequency.linearRampToValueAtTime(300,t+1.3);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.15);g.gain.linearRampToValueAtTime(0,t+1.35);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+1.4)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(on&&state!='cover'&&!au.ended)au.play().catch(()=>{})});
+au.onended=()=>{on=false;$('mus').setAttribute('aria-pressed',false);cap('Toca la nota para escucharla otra vez')};
+
+/* ---------- interacción ---------- */
+let ct;const cap=(...a)=>{clearTimeout(ct);const go=i=>{$('cap').style.opacity=0;ct=setTimeout(()=>{$('cap').textContent=a[i];$('cap').style.opacity=1;if(i<a.length-1)ct=setTimeout(()=>go(i+1),4200)},450)};go(0)};
+const abrir=p=>{$('pic').innerHTML=p.foto?`<img alt="" src="${p.foto}">`:p.s;$('pic').className='pic'+(p.n=='Eithan'||p.n=='Isa'?' baila':'');$('ft').textContent=p.n;$('fx').textContent=p.t;$('df').showModal();if(p.n=='Eithan')muu();
+ if(!calm)for(let i=0;i<16;i++){const f=document.createElement('span');f.className='f';f.textContent=p.g;f.style.cssText=`color:${p.c};--x:${(R()-.5)*420}px;--y:${(R()-.6)*520}px;--r:${(R()-.5)*360}deg;animation-delay:${R()*.4}s`;$('df').append(f);setTimeout(()=>f.remove(),2400)}};
+$('open').onclick=()=>{state='gal';t0=performance.now();$('cover').classList.add('go');musica();setTimeout(()=>{$('cover').hidden=true;$('ui').hidden=false;cap('Los traje a nuestro universo','Toca los planetas')},calm?0:2200)};
+$('heart').onclick=()=>{mt=mt?0:1;$('heart').textContent=mt?'Árbol':'Corazón';cap(mt?'Así late mi corazón por ustedes':'Nuestro arbolito')};
+$('wish').onclick=()=>{$('nav').hidden=$('lr').hidden=true;dimT=.16;cap('Cierra los ojos y pide un deseo');setTimeout(()=>{trail=[];wr={t:performance.now()}},calm?1200:2600)};
+$('letter').onclick=()=>$('carta').showModal();$('cc').onclick=()=>$('carta').close();$('fc').onclick=()=>$('df').close();
+for(const d of [$('df'),$('carta')])d.onclick=e=>{if(e.target==d)d.close()};
+$('mus').onclick=()=>{on=au.paused;if(on){if(au.ended){au.currentTime=0;finOk=false;$('letter').classList.remove('ya')}au.play().catch(()=>{})}else au.pause();$('mus').setAttribute('aria-pressed',on)};
+let drag=null;
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,d:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+cv.onpointermove=e=>{if(!drag)return;const a=e.clientX-drag.x,b=e.clientY-drag.y;drag.d+=Math.abs(a)+Math.abs(b);drag.x=e.clientX;drag.y=e.clientY;yaw-=a*.006;vy=-a*.003;pitch=Math.max(.08,Math.min(.9,pitch+b*.004))};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{const d=drag;drag=null;if(!d||d.d>12||state=='cover'||show<1||wr)return;const h=P.filter(p=>p.q&&Math.hypot(p.q[0]-e.clientX,p.q[1]-e.clientY)<p.R+10).sort((a,b)=>a.q[3]-b.q[3])[0];if(h)abrir(h)};
+document.fonts?.load('80px "Great Vibes"').catch(()=>{});
+requestAnimationFrame(draw);
+}
+</script></body></html>
